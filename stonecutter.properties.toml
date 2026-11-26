@@ -15,6 +15,10 @@
 # mod.recipe picks the recipe folder and format under src/main/recipe; the shape changed four times
 # between 1.20 and 1.21.2 and a file in the wrong shape is ignored without an error in game.
 
+# mod.pack_format is the data pack format of the Forge node's mc_build. Forge refuses to load a mod
+# jar's resources and data without a pack.mcmeta, so the recipe and texture silently go missing and
+# the game shows "failed to load a valid ResourcePackInfo". Fabric and NeoForge make their own.
+
 # Loom for the obfuscated versions, applied by dev.kikugie.loom-back-compat.
 loomx.loom_version = "1.17-SNAPSHOT"
 
@@ -33,6 +37,7 @@ deps.fabric_api = "0.83.0+1.20"
 
 # Built by build.forge-legacy.gradle.kts: Forge before 1.20.5 needs a reobfuscated jar.
 [forge."1.20"]
+mod.pack_format = "15"
 mod.mc_build = "1.20"
 mod.mc_compat = "[1.20,1.20.5)"
 deps.forge = "46.0.14"
@@ -55,6 +60,7 @@ deps.fabric_api = "0.98.0+1.20.6"
 
 # Forge has no 1.20.5 build at all, so this covers 1.20.6 only.
 [forge."1.20.6"]
+mod.pack_format = "41"
 mod.mc_build = "1.20.6"
 mod.mc_compat = "[1.20.6,1.20.7)"
 deps.forge = "50.2.15"
@@ -82,6 +88,7 @@ deps.fabric_loader = "0.16.7"
 deps.fabric_api = "0.106.0+1.21.1"
 
 [forge."1.21.1"]
+mod.pack_format = "48"
 mod.mc_build = "1.21.1"
 mod.mc_compat = "[1.21,1.21.2)"
 deps.forge = "52.0.28"
@@ -125,6 +132,7 @@ mod.java = "21"
 mod.recipe = "1.21.2"
 
 [forge."1.21.3"]
+mod.pack_format = "57"
 mod.mc_build = "1.21.3"
 mod.mc_compat = "[1.21.3,1.21.4)"
 deps.forge = "53.1.0"
@@ -143,6 +151,7 @@ deps.fabric_loader = "0.17.3"
 deps.fabric_api = "0.119.4+1.21.4"
 
 [forge."1.21.4"]
+mod.pack_format = "61"
 mod.mc_build = "1.21.4"
 mod.mc_compat = "[1.21.4,1.21.5)"
 deps.forge = "54.1.14"
@@ -169,6 +178,7 @@ deps.fabric_loader = "0.16.13"
 deps.fabric_api = "0.120.0+1.21.5"
 
 [forge."1.21.5"]
+mod.pack_format = "71"
 mod.mc_build = "1.21.5"
 mod.mc_compat = "[1.21.5,1.21.9)"
 deps.forge = "55.1.18"
@@ -195,6 +205,7 @@ deps.fabric_loader = "0.19.3"
 deps.fabric_api = "0.138.4+1.21.10"
 
 [forge."1.21.10"]
+mod.pack_format = "88"
 mod.mc_build = "1.21.10"
 mod.mc_compat = "[1.21.10,1.21.11)"
 deps.forge = "60.0.0"
@@ -221,6 +232,7 @@ deps.fabric_loader = "0.18.3"
 deps.fabric_api = "0.140.2+1.21.11"
 
 [forge."1.21.11"]
+mod.pack_format = "94"
 mod.mc_build = "1.21.11"
 mod.mc_compat = "[1.21.11,1.21.12)"
 deps.forge = "61.1.0"
@@ -248,6 +260,7 @@ deps.fabric_api = "0.145.4+26.1.2"
 
 # Forge only exists from 26.1.1.
 [forge."26.1.2"]
+mod.pack_format = "101"
 mod.mc_build = "26.1.1"
 mod.mc_compat = "[26.1.1,26.1.2]"
 deps.forge = "63.0.2"
@@ -274,6 +287,7 @@ deps.fabric_loader = "0.19.3"
 deps.fabric_api = "0.152.2+26.2"
 
 [forge."26.2"]
+mod.pack_format = "107"
 mod.mc_build = "26.2"
 mod.mc_compat = "[26.2,26.3)"
 deps.forge = "65.1.2"
@@ -300,6 +314,7 @@ deps.fabric_loader = "0.19.5"
 deps.fabric_api = "0.160.6+26.3"
 
 [forge."26.3"]
+mod.pack_format = "121"
 mod.mc_build = "26.3"
 mod.mc_compat = "[26.3,26.4)"
 deps.forge = "66.0.5"

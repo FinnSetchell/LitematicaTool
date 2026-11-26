@@ -10,6 +10,11 @@ val modAuthor = property("mod_author").toString()
 val requiredJava: JavaVersion = JavaVersion.toVersion(prop("mod.java"))
 // Where Forge skipped a release in this node's range, it compiles against the next one.
 val mcBuild: String = prop("mod.mc_build")
+// 1.21.9 replaced pack_format with a min/max pair, and rejects the old key alone above format 81.
+val packFormat = prop("mod.pack_format")
+val packFormatFields =
+    if (sc.current.parsed >= "1.21.9") "\"min_format\": $packFormat, \"max_format\": $packFormat"
+    else "\"pack_format\": $packFormat"
 
 version = property("mod_version").toString()
 base.archivesName = "${property("archives_base_name")}-forge-$mcBuild"
@@ -76,9 +81,10 @@ tasks {
             "forge_range" to prop("deps.forge_range"),
             "mc_compat" to prop("mod.mc_compat"),
             "java_version" to requiredJava.majorVersion,
+            "pack_format" to packFormatFields,
         )
         props.forEach { (k, v) -> inputs.property(k, v) }
-        filesMatching("META-INF/mods.toml") { expand(props) }
+        filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
     }
 
     jar {

@@ -65,9 +65,11 @@ tasks {
             "forge_range" to prop("deps.forge_range"),
             "mc_compat" to prop("mod.mc_compat"),
             "java_version" to requiredJava.majorVersion,
+            // Everything this script builds predates 1.21.9, so the old single key is the only shape.
+            "pack_format" to "\"pack_format\": ${prop("mod.pack_format")}",
         )
         props.forEach { (k, v) -> inputs.property(k, v) }
-        filesMatching("META-INF/mods.toml") { expand(props) }
+        filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
     }
 
     jar {
