@@ -2,6 +2,11 @@
 
 ---
 
+## [2.1.1] - 2026-11-26
+
+### Fixed
+- On Forge, the stick's recipe and texture now load, and the "failed to load a valid ResourcePackInfo" warning is gone
+
 ## [2.1.0] - 2026-11-16
 
 ### Added
