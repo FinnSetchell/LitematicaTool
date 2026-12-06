@@ -6,6 +6,7 @@
 
 ### Fixed
 - On Forge, the stick's recipe and texture now load, and the "failed to load a valid ResourcePackInfo" warning is gone
+- On NeoForge 26.2, the game no longer shows a warning about this mod while loading
 
 ## [2.1.0] - 2026-11-16
 
