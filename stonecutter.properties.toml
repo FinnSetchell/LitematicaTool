@@ -91,7 +91,8 @@ deps.fabric_api = "0.106.0+1.21.1"
 mod.pack_format = "48"
 mod.mc_build = "1.21.1"
 mod.mc_compat = "[1.21,1.21.2)"
-deps.forge = "52.0.28"
+# 52.0.28 cannot start a dev client (modlauncher misses jopt.simple); 52.1.0 can.
+deps.forge = "52.1.0"
 deps.forge_range = "[51,)"
 
 [neoforge."1.21.1"]
@@ -296,7 +297,8 @@ deps.forge_range = "[65,)"
 [neoforge."26.2"]
 mod.mc_build = "26.2"
 mod.mc_compat = "[26.2,26.3)"
-mod.neo_icon_key = "logoFile"
+# 26.2 deprecated the logo key and shows players a loading warning for it; 26.3 too.
+mod.neo_icon_key = "iconFile"
 deps.neoforge = "26.2.0.93"
 deps.neoforge_min = "26.2.0.0-beta"
 deps.neoforge_range = "[4,)"
@@ -323,7 +325,6 @@ deps.forge_range = "[66,)"
 [neoforge."26.3"]
 mod.mc_build = "26.3"
 mod.mc_compat = "[26.3,26.4)"
-# 26.3 renamed the mods.toml logo key to iconFile.
 mod.neo_icon_key = "iconFile"
 deps.neoforge = "26.3.0.103"
 deps.neoforge_min = "26.3.0.0-beta"
