@@ -13,9 +13,9 @@
 # loaders build the same MC versions, so no MC number could say which target a tag
 # means.
 #
-#   2.1.0-fabric    -> 11 builds (1.20 .. 26.3)
-#   2.1.0-forge     -> 11 builds (1.20 .. 26.3)
-#   2.1.0-neoforge  -> 10 builds (1.20.6 .. 26.3; NeoForge does not exist for 1.20)
+#   2.1.0-fabric    -> 12 builds (1.20 .. 26.4)
+#   2.1.0-forge     -> 12 builds (1.20 .. 26.4)
+#   2.1.0-neoforge  -> 11 builds (1.20.6 .. 26.4; NeoForge does not exist for 1.20)
 schema: 1
 mod:
   id: litematicatool
@@ -49,9 +49,9 @@ artifacts:
   - type: mod-jar
 targets:
   # `builds[].java` is the JDK that RUNS Gradle, which is not the bytecode target in
-  # stonecutter.properties.toml. Stonecutter 0.9.7's settings plugin will not resolve
-  # on a JVM below 21, so the 1.20 build runs on 21 even though it targets Java 17.
-  # The 26.x builds target Java 25 and run Gradle on 25.
+  # stonecutter.properties.toml, which Gradle toolchains handle. Every build runs Gradle
+  # on 25: the 26.4 node's Loom refuses an older JVM, and Gradle configures every node
+  # whichever one it builds.
   - branch: main
     tagLabel: fabric
     loaders: [fabric]
@@ -67,17 +67,18 @@ targets:
     # (jarDir, build command, version number). Each window below is the range that build's
     # own jar declares in fabric.mod.json, so the listing matches what the jar will load on.
     builds:
-      - { mc: "1.20",    java: 21, upTo: "1.20.4" }
-      - { mc: "1.20.6",  java: 21, from: "1.20.5" }
-      - { mc: "1.21.1",  java: 21, from: "1.21" }
-      - { mc: "1.21.2",  java: 21, upTo: "1.21.3" }
-      - { mc: "1.21.4",  java: 21 }
-      - { mc: "1.21.5",  java: 21, upTo: "1.21.8" }
-      - { mc: "1.21.10", java: 21, from: "1.21.9" }
-      - { mc: "1.21.11", java: 21 }
+      - { mc: "1.20",    java: 25, upTo: "1.20.4" }
+      - { mc: "1.20.6",  java: 25, from: "1.20.5" }
+      - { mc: "1.21.1",  java: 25, from: "1.21" }
+      - { mc: "1.21.2",  java: 25, upTo: "1.21.3" }
+      - { mc: "1.21.4",  java: 25 }
+      - { mc: "1.21.5",  java: 25, upTo: "1.21.8" }
+      - { mc: "1.21.10", java: 25, from: "1.21.9" }
+      - { mc: "1.21.11", java: 25 }
       - { mc: "26.1.2",  java: 25, from: "26.1" }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
+      - { mc: "26.4",    java: 25 }
   - branch: main
     tagLabel: forge
     loaders: [forge]
@@ -89,17 +90,18 @@ targets:
     # build for those. The node named 1.21.3 is Forge's 1.21.2-era build: Forge never shipped
     # for 1.21.2, so the jar is built and published for 1.21.3.
     builds:
-      - { mc: "1.20",    java: 21, upTo: "1.20.4" }
-      - { mc: "1.20.6",  java: 21 }
-      - { mc: "1.21.1",  java: 21, from: "1.21" }
-      - { mc: "1.21.3",  java: 21 }
-      - { mc: "1.21.4",  java: 21 }
-      - { mc: "1.21.5",  java: 21, upTo: "1.21.8" }
-      - { mc: "1.21.10", java: 21 }
-      - { mc: "1.21.11", java: 21 }
+      - { mc: "1.20",    java: 25, upTo: "1.20.4" }
+      - { mc: "1.20.6",  java: 25 }
+      - { mc: "1.21.1",  java: 25, from: "1.21" }
+      - { mc: "1.21.3",  java: 25 }
+      - { mc: "1.21.4",  java: 25 }
+      - { mc: "1.21.5",  java: 25, upTo: "1.21.8" }
+      - { mc: "1.21.10", java: 25 }
+      - { mc: "1.21.11", java: 25 }
       - { mc: "26.1.2",  java: 25, from: "26.1.1" }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
+      - { mc: "26.4",    java: 25 }
   - branch: main
     tagLabel: neoforge
     loaders: [neoforge]
@@ -108,13 +110,14 @@ targets:
     dependencies: []
     # Windows taken from each jar's own neoforge.mods.toml.
     builds:
-      - { mc: "1.20.6",  java: 21 }
-      - { mc: "1.21.1",  java: 21, from: "1.21" }
-      - { mc: "1.21.2",  java: 21, upTo: "1.21.3" }
-      - { mc: "1.21.4",  java: 21 }
-      - { mc: "1.21.5",  java: 21, upTo: "1.21.8" }
-      - { mc: "1.21.10", java: 21 }
-      - { mc: "1.21.11", java: 21 }
+      - { mc: "1.20.6",  java: 25 }
+      - { mc: "1.21.1",  java: 25, from: "1.21" }
+      - { mc: "1.21.2",  java: 25, upTo: "1.21.3" }
+      - { mc: "1.21.4",  java: 25 }
+      - { mc: "1.21.5",  java: 25, upTo: "1.21.8" }
+      - { mc: "1.21.10", java: 25 }
+      - { mc: "1.21.11", java: 25 }
       - { mc: "26.1.2",  java: 25, from: "26.1" }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
+      - { mc: "26.4",    java: 25 }

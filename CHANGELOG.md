@@ -2,6 +2,11 @@
 
 ---
 
+## [2.1.2] - 2026-12-10
+
+### Added
+- Support for Minecraft 26.4 on Fabric, Forge and NeoForge
+
 ## [2.1.1] - 2026-11-26
 
 ### Fixed

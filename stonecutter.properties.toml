@@ -329,3 +329,32 @@ mod.neo_icon_key = "iconFile"
 deps.neoforge = "26.3.0.103"
 deps.neoforge_min = "26.3.0.0-beta"
 deps.neoforge_range = "[4,)"
+
+# ------------------------------------------------------------------ 26.4 (Java 25)
+["26.4"]
+mod.java = "25"
+# Loom 1.17 cannot read 26.4's library versions ("3-mojang" fails to parse).
+loomx.loom_version = "1.19-SNAPSHOT"
+mod.recipe = "1.21.2"
+
+[fabric."26.4"]
+mod.mc_build = "26.4"
+mod.mc_compat = ">=26.4 <26.5"
+mod.fabric_loader_dep = ">=0.20.1"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.3+26.4"
+
+[forge."26.4"]
+mod.pack_format = "129"
+mod.mc_build = "26.4"
+mod.mc_compat = "[26.4,26.5)"
+deps.forge = "67.0.0"
+deps.forge_range = "[67,)"
+
+[neoforge."26.4"]
+mod.mc_build = "26.4"
+mod.mc_compat = "[26.4,26.5)"
+mod.neo_icon_key = "iconFile"
+deps.neoforge = "26.4.0.4-beta"
+deps.neoforge_min = "26.4.0.0-beta"
+deps.neoforge_range = "[4,)"
